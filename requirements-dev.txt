@@ -5,7 +5,7 @@ coverage==7.8.2
 ruff==0.11.13
 build==1.2.2.post1
 setuptools==75.8.2
-wheel==0.45.1
+wheel==0.46.2
 packaging==24.2
 iniconfig==2.1.0
 pluggy==1.5.0
