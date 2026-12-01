@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools==75.8.2", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project100-expense-tracker"
+version = "1.0.0"
+description = "A SQLite expense CLI with exact USD arithmetic and explicit database paths."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [{name = "David Kairu"}]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/davidkairu1999/003-personal-expense-tracker"
+
+[project.scripts]
+expense = "expense_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["expense_tracker"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

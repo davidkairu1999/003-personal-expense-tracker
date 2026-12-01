@@ -1,0 +1,12 @@
+# Python 3.12 development and build dependencies, including transitive packages.
+pytest==8.3.5
+pytest-cov==6.0.0
+coverage==7.8.2
+ruff==0.11.13
+build==1.2.2.post1
+setuptools==75.8.2
+wheel==0.45.1
+packaging==24.2
+iniconfig==2.1.0
+pluggy==1.5.0
+pyproject-hooks==1.2.0

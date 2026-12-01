@@ -1,0 +1,101 @@
+ACTUAL INSTALLED-WHEEL DEMONSTRATION — SYNTHETIC DATA ONLY
+Temporary database path normalized to .qa/demo.db.
+
+$ expense --version
+expense 1.0.0
+[exit 0]
+
+$ python -m expense_tracker --version
+expense 1.0.0
+[exit 0]
+
+$ expense --help
+usage: expense [-h] [--version] [--db PATH] {add,list,edit,delete,summary} ...
+
+Track USD expenses in an explicit SQLite database.
+
+positional arguments:
+  {add,list,edit,delete,summary}
+    add                 record an expense
+    list                list matching expenses, newest first
+    edit                edit fields of an expense
+    delete              delete an expense with confirmation
+    summary             show counts and category totals
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+  --db PATH             explicit database path (required for data commands)
+[exit 0]
+
+$ expense list
+usage: expense [-h] [--version] [--db PATH] {add,list,edit,delete,summary} ...
+expense: error: --db PATH is required for every data command
+[exit 2]
+
+$ expense --db .qa/demo.db summary
+No expenses found.
+Total expenses: 0
+Total spent (USD): $0.00
+[exit 0]
+
+$ expense --db .qa/demo.db add 12.50 --category groceries --date 2026-11-30 --note 'Synthetic lunch'
+Added expense 1.
+1 | 2026-11-30 | $12.50 | groceries | Synthetic lunch
+[exit 0]
+
+$ expense --db .qa/demo.db add 45.00 --category transport --date 2026-11-30
+Added expense 2.
+2 | 2026-11-30 | $45.00 | transport |
+[exit 0]
+
+$ expense --db .qa/demo.db list
+ID | Date | Amount (USD) | Category | Note
+2 | 2026-11-30 | $45.00 | transport |
+1 | 2026-11-30 | $12.50 | groceries | Synthetic lunch
+[exit 0]
+
+$ expense --db .qa/demo.db edit 1 --amount 15.00
+Updated expense 1.
+1 | 2026-11-30 | $15.00 | groceries | Synthetic lunch
+[exit 0]
+
+$ expense --db .qa/demo.db delete 2 --yes
+Deleted expense 2.
+[exit 0]
+
+$ expense --db .qa/demo.db add 0.10 --category other --date 2026-11-30
+Added expense 3.
+3 | 2026-11-30 | $0.10 | other |
+[exit 0]
+
+$ expense --db .qa/demo.db add 0.20 --category other --date 2026-12-01
+Added expense 4.
+4 | 2026-12-01 | $0.20 | other |
+[exit 0]
+
+$ expense --db .qa/demo.db list --month 2026-11 --category other
+ID | Date | Amount (USD) | Category | Note
+3 | 2026-11-30 | $0.10 | other |
+[exit 0]
+
+$ expense --db .qa/demo.db summary
+Total expenses: 3
+Total spent (USD): $15.30
+groceries: $15.00
+other: $0.30
+[exit 0]
+
+$ expense --db .qa/demo.db summary --month 2026-11
+Total expenses: 2
+Total spent (USD): $15.10
+groceries: $15.00
+other: $0.10
+[exit 0]
+
+$ python -m expense_tracker --db .qa/demo.db list
+ID | Date | Amount (USD) | Category | Note
+4 | 2026-12-01 | $0.20 | other |
+3 | 2026-11-30 | $0.10 | other |
+1 | 2026-11-30 | $15.00 | groceries | Synthetic lunch
+[exit 0]
