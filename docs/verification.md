@@ -5,7 +5,7 @@ tests, and demonstrations are synthetic. No financial accounts were accessed.
 
 ## Observed local results
 
-- Python 3.12.2; SQLite provided by that Python installation.
+- Python 3.12.2; SQLite 3.46.0.
 - Ruff 0.11.13 lint: PASS; formatting: PASS (11 Python files).
 - Pytest 8.3.5: **158 passed**, zero failures, zero skips.
 - Statement coverage: **325/326 (99.69%)**.
@@ -25,8 +25,11 @@ rollback, rejection of WAL databases before opening, and integrity validation of
 databases before initialization. The final results above
 include the resulting regression tests.
 
-GitHub Actions release evidence is recorded in the project report after the
-matching published run completes. Publication is pending at this initial snapshot.
+Implementation commit `bedfa0ac2b3df8044e5a7f3193b8df887776c729` is published.
+[Matching GitHub Actions run 46656930473](https://github.com/davidkairu1999/003-personal-expense-tracker/actions/runs/46656930473)
+completed successfully on Linux/Python 3.12. Its logs confirm 158 tests and 99.08%
+combined coverage; lint, formatting, builds, and clean-wheel verification passed.
+See [the consolidated report](project-report.md) for portfolio/index evidence.
 
 ## Reproduce locally
 

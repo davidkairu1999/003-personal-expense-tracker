@@ -226,6 +226,10 @@ Acceptance criteria:
 - Add focused tests for multiple dates, repeated dates, filtering, empty data,
   exact cents, and the unchanged default behavior.
 
+The initial CLI test deliberately verifies that `summary --by-day` is unsupported.
+When you implement the challenge, replace that baseline rejection expectation
+with tests for the new behavior; keep the other invalid-command checks.
+
 Start by writing down the expected output for a small synthetic dataset. Predict
 the query shape before reading hints or requesting implementation assistance.
 Keep the change small enough to explain line by line. Run the existing quality
