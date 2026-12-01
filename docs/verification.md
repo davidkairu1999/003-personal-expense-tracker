@@ -7,7 +7,7 @@ tests, and demonstrations are synthetic. No financial accounts were accessed.
 
 - Python 3.12.2; SQLite 3.46.0.
 - Ruff 0.11.13 lint: PASS; formatting: PASS (11 Python files).
-- Pytest 8.3.5: **158 passed**, zero failures, zero skips.
+- Pytest 9.0.3: **158 passed**, zero failures, zero skips.
 - Statement coverage: **325/326 (99.69%)**.
 - Branch coverage: **107/110 (97.27%)**.
 - Combined statement/branch coverage: **99.08%** (432/436).
@@ -69,3 +69,29 @@ paths, argument parsing, exit codes, and subprocess persistence.
 Coverage measures exercised statements and branches, not the absence of every
 possible defect. The implementation assumes a private local directory and does
 not claim resistance to hostile filesystem races or advanced writer coordination.
+
+## Development dependency hardening
+
+GitHub's post-publication dependency scan identified five advisories in three
+initial development/build dependencies. The pins were updated as follows:
+
+| Package | Initial pin | Patched pin |
+| --- | --- | --- |
+| pytest | 8.3.5 | 9.0.3 |
+| setuptools | 75.8.2 | 84.1.0 |
+| wheel | 0.45.1 | 0.46.2 |
+
+The patched thresholds are documented in the
+[pytest tmpdir advisory](https://github.com/advisories/GHSA-6w46-j5rx-g56g),
+[setuptools namespace advisory](https://github.com/advisories/GHSA-xmj3-9gf7-h52w),
+[setuptools manifest advisory](https://github.com/advisories/GHSA-h35f-9h28-mq5c),
+[setuptools download advisory](https://github.com/advisories/GHSA-5rjg-fvgr-3xxf), and
+[wheel unpack advisory](https://github.com/advisories/GHSA-8rrh-rw8j-w5fx).
+Build-system pins match the development requirements. Pygments 2.21.0 and the
+Windows-only colorama 0.4.6 dependency are pinned for the updated pytest resolver.
+
+After upgrading the project-local environment, `pip check`, Ruff lint/format,
+all 158 tests, the unchanged 99.08% combined coverage, the source/wheel builds,
+and clean installed-wheel verification passed again. No application source or
+test behavior changed. These are development/build dependencies; runtime
+requirements remain empty.

@@ -18,10 +18,11 @@ and résumé evidence bank.
 | Master index commit | `fd9d33934979fa47d77f3de3e18f7e16f4202873` |
 | Remote index | [Verified README](https://github.com/davidkairu1999/project100-index/blob/fd9d33934979fa47d77f3de3e18f7e16f4202873/README.md) |
 
-The implementation commit above is the code/test release verified by CI. This
-report is a subsequent evidence-only addendum; its commit cannot embed its own
-hash. The repository's Actions history records the matching verification run for
-that addendum, and the consolidated delivery message supplies its final SHA.
+The implementation commit above identifies the application source and tests
+verified by CI. Subsequent commits update evidence and development/build pins;
+the application source and tests are unchanged. A report cannot embed its own
+commit hash. The repository's Actions history records matching verification runs
+for those revisions, and the consolidated delivery message supplies the final SHA.
 
 ## Account and workspace safeguards
 
@@ -86,7 +87,7 @@ close on normal and exceptional paths. No recovery deletes a database.
 | Check | Result |
 | --- | --- |
 | Local Python / SQLite | Python 3.12.2 / SQLite 3.46.0 |
-| Pinned test tools | pytest 8.3.5, pytest-cov 6.0.0, coverage 7.8.2 |
+| Pinned test tools | pytest 9.0.3, pytest-cov 6.0.0, coverage 7.8.2 |
 | Automated suite | **158 passed**, zero skips, zero failures |
 | Statements | **325/326 = 99.69%** |
 | Branches | **107/110 = 97.27%** |
@@ -171,6 +172,16 @@ summary behavior; add focused tests. It is deliberately unimplemented.
 
 This is implementation evidence, not a claim that personal study or independent
 mastery is complete. No performance improvement or production-use metric is claimed.
+
+## Development dependency hardening
+
+GitHub reported five advisories in the initial development/build pins. They were
+resolved by pinning pytest 9.0.3, setuptools 84.1.0, and wheel 0.46.2 in the relevant
+requirements/build configuration. New pytest transitive dependencies are pinned
+as well. All 158 tests, the same coverage metrics, Ruff, both builds, and the clean
+installed-wheel demonstration passed again after these upgrades. See
+[the advisory references and verification details](verification.md#development-dependency-hardening).
+The application still has zero external runtime dependencies.
 
 ## Limitations and blockers
 
